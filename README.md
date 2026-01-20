@@ -13,7 +13,7 @@ The system focuses on:
 - A scalable architecture that can evolve into a production-grade system
 
 > **Note:** Tax360 is currently a **prototype** developed for academic and exploratory purposes.  
-> With further hardening, governance controls, and integration, it could later be adapted for **KRJ production environments**.
+> With further hardening, governance controls, and integration, it could later be adapted for **KRA production environments**.
 
 ---
 
