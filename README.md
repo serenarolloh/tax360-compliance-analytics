@@ -15,7 +15,7 @@ The system focuses on:
 > **Note:** Tax360 is currently a **prototype** developed for academic and exploratory purposes.  
 > With further hardening, governance controls, and integration, it could later be adapted for **KRA production environments**.
 
----
+
 
 ## Who Tax360 Is For
 
@@ -27,7 +27,7 @@ Tax360 is intended for:
 - **Researchers and policy analysts working on tax compliance**
 - **Engineering teams prototyping regulatory analytics systems**
 
----
+
 
 ## Key Characteristics
 
@@ -37,7 +37,7 @@ Tax360 is intended for:
 - Built with explainability and governance in mind
 - Designed to scale from prototype → production
 
----
+
 
 ## Technology Stack
 
@@ -63,7 +63,7 @@ Tax360 is intended for:
 - Frontend consumes backend services via typed API contracts
 - Database-first data integrity and auditability
 
----
+
 
 ## Project Status
 
@@ -74,7 +74,7 @@ Tax360 is intended for:
 
 This README will be **updated continuously** as features are implemented and the system matures.
 
----
+
 
 ## Roadmap (High-Level)
 
@@ -85,14 +85,13 @@ This README will be **updated continuously** as features are implemented and the
 - Explainability and audit logging
 - Security, access control, and governance hardening
 
----
+
 
 ## Disclaimer
 
 Tax360 is a **non-production prototype**.  
 It does **not** represent an official system of any tax authority and should not be used for live compliance decisions without rigorous validation, security review, and regulatory approval.
 
----
 
 ## License
 
