@@ -53,7 +53,7 @@ Tax360 is intended for:
 
 ### Frontend
 - **React** `18+`
-- **JavaScript (ES2022+)`
+- **JavaScript** `(ES2022+)`
 - **Tailwind CSS** `3.3+`
 - **React Query** `5+`
 
