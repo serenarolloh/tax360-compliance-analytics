@@ -1,0 +1,331 @@
+{
+  "generated_at": "2026-02-18T07:06:31.455768Z",
+  "n": 10000,
+  "policy": {
+    "generated_at": "2026-02-18T07:06:29.611326Z",
+    "policy_name": "default_capacity_policy",
+    "high_risk_count": 200,
+    "medium_risk_count": 800,
+    "ml_weight": 0.6,
+    "rule_weight": 0.4,
+    "rule_definitions": {
+      "missing_return_1_plus": 0.3,
+      "missing_return_2_plus": 0.5,
+      "filing_missing": 0.4,
+      "payment_unpaid": 0.25,
+      "payment_partial": 0.1,
+      "invoice_vs_declared_ratio_1.5": 0.3,
+      "invoice_vs_declared_ratio_3.0": 0.5
+    },
+    "explain_top_k_features": 3
+  },
+  "operational_performance": {
+    "precision_at_200": 0.085,
+    "recall_at_200": 0.07083333333333333,
+    "precision_at_1000": 0.129,
+    "recall_at_1000": 0.5375
+  },
+  "labels_total": 240,
+  "top50_sample": [
+    {
+      "taxpayer_id": "TP102386",
+      "final_score": 0.7470970079529365,
+      "anomaly_label_any": true,
+      "rank": 1
+    },
+    {
+      "taxpayer_id": "TP103376",
+      "final_score": 0.7191489361702128,
+      "anomaly_label_any": false,
+      "rank": 2
+    },
+    {
+      "taxpayer_id": "TP100986",
+      "final_score": 0.7149742455626887,
+      "anomaly_label_any": true,
+      "rank": 3
+    },
+    {
+      "taxpayer_id": "TP103690",
+      "final_score": 0.7141974008652894,
+      "anomaly_label_any": true,
+      "rank": 4
+    },
+    {
+      "taxpayer_id": "TP107604",
+      "final_score": 0.7031364878511386,
+      "anomaly_label_any": true,
+      "rank": 5
+    },
+    {
+      "taxpayer_id": "TP104623",
+      "final_score": 0.6939670362718267,
+      "anomaly_label_any": false,
+      "rank": 6
+    },
+    {
+      "taxpayer_id": "TP107204",
+      "final_score": 0.6832175381374581,
+      "anomaly_label_any": false,
+      "rank": 7
+    },
+    {
+      "taxpayer_id": "TP104674",
+      "final_score": 0.6784997579413048,
+      "anomaly_label_any": false,
+      "rank": 8
+    },
+    {
+      "taxpayer_id": "TP100168",
+      "final_score": 0.6761475581983285,
+      "anomaly_label_any": false,
+      "rank": 9
+    },
+    {
+      "taxpayer_id": "TP104433",
+      "final_score": 0.6744387158499607,
+      "anomaly_label_any": false,
+      "rank": 10
+    },
+    {
+      "taxpayer_id": "TP100720",
+      "final_score": 0.6706245835056452,
+      "anomaly_label_any": false,
+      "rank": 11
+    },
+    {
+      "taxpayer_id": "TP105443",
+      "final_score": 0.6670017309397387,
+      "anomaly_label_any": false,
+      "rank": 12
+    },
+    {
+      "taxpayer_id": "TP108478",
+      "final_score": 0.6667345968501812,
+      "anomaly_label_any": false,
+      "rank": 13
+    },
+    {
+      "taxpayer_id": "TP104756",
+      "final_score": 0.6663527594155927,
+      "anomaly_label_any": false,
+      "rank": 14
+    },
+    {
+      "taxpayer_id": "TP102244",
+      "final_score": 0.665365250163442,
+      "anomaly_label_any": false,
+      "rank": 15
+    },
+    {
+      "taxpayer_id": "TP105603",
+      "final_score": 0.6652619559258159,
+      "anomaly_label_any": false,
+      "rank": 16
+    },
+    {
+      "taxpayer_id": "TP101951",
+      "final_score": 0.6606107528251641,
+      "anomaly_label_any": false,
+      "rank": 17
+    },
+    {
+      "taxpayer_id": "TP107888",
+      "final_score": 0.6606051516156237,
+      "anomaly_label_any": false,
+      "rank": 18
+    },
+    {
+      "taxpayer_id": "TP104449",
+      "final_score": 0.659955418363829,
+      "anomaly_label_any": false,
+      "rank": 19
+    },
+    {
+      "taxpayer_id": "TP108332",
+      "final_score": 0.6597060643438251,
+      "anomaly_label_any": false,
+      "rank": 20
+    },
+    {
+      "taxpayer_id": "TP105651",
+      "final_score": 0.659515611220814,
+      "anomaly_label_any": false,
+      "rank": 21
+    },
+    {
+      "taxpayer_id": "TP100296",
+      "final_score": 0.657005404216678,
+      "anomaly_label_any": false,
+      "rank": 22
+    },
+    {
+      "taxpayer_id": "TP103000",
+      "final_score": 0.6561186748754853,
+      "anomaly_label_any": false,
+      "rank": 23
+    },
+    {
+      "taxpayer_id": "TP107373",
+      "final_score": 0.6546653018981143,
+      "anomaly_label_any": true,
+      "rank": 24
+    },
+    {
+      "taxpayer_id": "TP109366",
+      "final_score": 0.6536056391695311,
+      "anomaly_label_any": false,
+      "rank": 25
+    },
+    {
+      "taxpayer_id": "TP102384",
+      "final_score": 0.6535289696223068,
+      "anomaly_label_any": false,
+      "rank": 26
+    },
+    {
+      "taxpayer_id": "TP101723",
+      "final_score": 0.6514341432774067,
+      "anomaly_label_any": false,
+      "rank": 27
+    },
+    {
+      "taxpayer_id": "TP100020",
+      "final_score": 0.6493176152467914,
+      "anomaly_label_any": false,
+      "rank": 28
+    },
+    {
+      "taxpayer_id": "TP108704",
+      "final_score": 0.6486766131045361,
+      "anomaly_label_any": true,
+      "rank": 29
+    },
+    {
+      "taxpayer_id": "TP106639",
+      "final_score": 0.6481346806126929,
+      "anomaly_label_any": false,
+      "rank": 30
+    },
+    {
+      "taxpayer_id": "TP103132",
+      "final_score": 0.6466409727800779,
+      "anomaly_label_any": false,
+      "rank": 31
+    },
+    {
+      "taxpayer_id": "TP101279",
+      "final_score": 0.6460824929817048,
+      "anomaly_label_any": false,
+      "rank": 32
+    },
+    {
+      "taxpayer_id": "TP101788",
+      "final_score": 0.6458709786648877,
+      "anomaly_label_any": false,
+      "rank": 33
+    },
+    {
+      "taxpayer_id": "TP106004",
+      "final_score": 0.6435968441470217,
+      "anomaly_label_any": false,
+      "rank": 34
+    },
+    {
+      "taxpayer_id": "TP105450",
+      "final_score": 0.6435725619465129,
+      "anomaly_label_any": false,
+      "rank": 35
+    },
+    {
+      "taxpayer_id": "TP106005",
+      "final_score": 0.6416012771824322,
+      "anomaly_label_any": false,
+      "rank": 36
+    },
+    {
+      "taxpayer_id": "TP106666",
+      "final_score": 0.6411504622875794,
+      "anomaly_label_any": false,
+      "rank": 37
+    },
+    {
+      "taxpayer_id": "TP106502",
+      "final_score": 0.6399421079171144,
+      "anomaly_label_any": false,
+      "rank": 38
+    },
+    {
+      "taxpayer_id": "TP105884",
+      "final_score": 0.6392981508677043,
+      "anomaly_label_any": false,
+      "rank": 39
+    },
+    {
+      "taxpayer_id": "TP107214",
+      "final_score": 0.6367786783387819,
+      "anomaly_label_any": false,
+      "rank": 40
+    },
+    {
+      "taxpayer_id": "TP104957",
+      "final_score": 0.6363243428493894,
+      "anomaly_label_any": false,
+      "rank": 41
+    },
+    {
+      "taxpayer_id": "TP105591",
+      "final_score": 0.6358731965951787,
+      "anomaly_label_any": false,
+      "rank": 42
+    },
+    {
+      "taxpayer_id": "TP102139",
+      "final_score": 0.6357955799145187,
+      "anomaly_label_any": false,
+      "rank": 43
+    },
+    {
+      "taxpayer_id": "TP100182",
+      "final_score": 0.6354797221200765,
+      "anomaly_label_any": true,
+      "rank": 44
+    },
+    {
+      "taxpayer_id": "TP108085",
+      "final_score": 0.635061150591028,
+      "anomaly_label_any": false,
+      "rank": 45
+    },
+    {
+      "taxpayer_id": "TP104164",
+      "final_score": 0.6344873065481018,
+      "anomaly_label_any": false,
+      "rank": 46
+    },
+    {
+      "taxpayer_id": "TP109424",
+      "final_score": 0.6344555913087675,
+      "anomaly_label_any": false,
+      "rank": 47
+    },
+    {
+      "taxpayer_id": "TP109496",
+      "final_score": 0.6344508473110388,
+      "anomaly_label_any": false,
+      "rank": 48
+    },
+    {
+      "taxpayer_id": "TP105403",
+      "final_score": 0.634369968463327,
+      "anomaly_label_any": false,
+      "rank": 49
+    },
+    {
+      "taxpayer_id": "TP108236",
+      "final_score": 0.633507043347751,
+      "anomaly_label_any": false,
+      "rank": 50
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taxpayer",
+  "type": "object",
+  "required": [
+    "taxpayer_id",
+    "registered_name",
+    "sector",
+    "registration_date",
+    "active",
+    "has_permanent_home_in_kenya",
+    "days_present_in_kenya_current_year"
+  ],
+  "properties": {
+    "taxpayer_id": {
+      "type": "string",
+      "description": "Authoritative taxpayer identifier assigned by the authority."
+    },
+    "registered_name": {
+      "type": "string",
+      "description": "Legal/registered name of the taxpayer."
+    },
+    "sector": {
+      "type": "string",
+      "description": "Economic sector classification (e.g., retail, services, manufacturing)."
+    },
+    "registration_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Registration date (ISO 8601 date)."
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Whether the taxpayer registration is currently active."
+    },
+    "has_permanent_home_in_kenya": {
+      "type": "boolean",
+      "description": "Observable fact: does the taxpayer maintain a permanent home in Kenya?"
+    },
+    "days_present_in_kenya_current_year": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 366,
+      "description": "Number of days present in Kenya during the year of income."
+    },
+    "average_days_present_last_two_years": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 366,
+      "description": "Average days present in Kenya across the two preceding years (nullable)."
+    },
+    "turnover_band": {
+      "type": ["string", "null"],
+      "enum": ["MICRO", "SMALL", "MEDIUM", "LARGE"],
+      "description": "Turnover-based regulatory classification (optional if unknown)."
+    },
+    "region": {
+      "type": ["string", "null"],
+      "description": "Administrative region of operation (optional)."
+    }
+  },
+  "additionalProperties": false
+}

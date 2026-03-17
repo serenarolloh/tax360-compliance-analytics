@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-02-17T20:15:49.800906Z",
+  "base_dir": "data/sample",
+  "numeric_cols": [
+    "invoice_count",
+    "total_invoice_sales",
+    "total_invoice_vat",
+    "avg_invoice_value",
+    "std_invoice_value",
+    "pct_zero_rate_invoices",
+    "zero_rate_count",
+    "unique_counterparties",
+    "median_interinvoice_days",
+    "declared_sales",
+    "declared_vat",
+    "declared_input_vat",
+    "invoice_to_declared_sales_ratio",
+    "credit_claim_ratio",
+    "invoice_sales_variance_ratio",
+    "days_late",
+    "missing_return_count"
+  ],
+  "feature_count": 42,
+  "rows": 10000,
+  "scaler_path": "artifacts/scaler.joblib"
+}

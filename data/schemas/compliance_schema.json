@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ComplianceStatus",
+  "type": "object",
+  "required": [
+    "is_tax_resident",
+    "filing_status",
+    "payment_status"
+  ],
+  "properties": {
+    "is_tax_resident": {
+      "type": "boolean",
+      "description": "Whether the taxpayer is considered tax resident for the year of income."
+    },
+    "filing_status": {
+      "type": "string",
+      "enum": ["ON_TIME", "LATE", "MISSING"],
+      "description": "Return filing status for the evaluation period."
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": ["PAID", "PARTIAL", "UNPAID"],
+      "description": "Payment completeness for applicable liabilities."
+    },
+    "days_late": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Number of days filing was late (nullable if not applicable)."
+    },
+    "missing_return_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of missing returns in the evaluation window."
+    }
+  },
+  "additionalProperties": false
+}

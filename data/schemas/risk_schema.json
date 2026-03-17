@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RiskProfile",
+  "type": "object",
+  "required": [
+    "rule_score",
+    "composite_risk_score",
+    "risk_band",
+    "triggered_rules"
+  ],
+  "properties": {
+    "anomaly_score": {
+      "type": ["number", "null"],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Optional anomaly score from unsupervised model (0.0 - 1.0)."
+    },
+    "rule_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Deterministic score aggregated from rule checks (normalized to 0-1)."
+    },
+    "composite_risk_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Fused risk score combining anomaly, rule, and network signals (0-1)."
+    },
+    "risk_band": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH"],
+      "description": "Operational risk band derived from composite score."
+    },
+    "triggered_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of deterministic rule identifiers that fired for this entity."
+    },
+    "explanation": {
+      "type": ["object", "null"],
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Optional mapping of feature/driver -> contribution value (for explainability)."
+    }
+  },
+  "additionalProperties": false
+}

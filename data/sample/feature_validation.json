@@ -1,0 +1,178 @@
+{
+  "n_rows": 10000,
+  "n_numeric_cols": 42,
+  "null_rates_top": {
+    "average_days_present_last_two_years": 0.1215,
+    "taxpayer_id": 0.0,
+    "z_total_invoice_vat": 0.0,
+    "anomaly_label_any": 0.0,
+    "registered_name": 0.0,
+    "registration_date": 0.0,
+    "has_permanent_home_in_kenya": 0.0,
+    "days_present_in_kenya_current_year": 0.0,
+    "median_invoice_value": 0.0,
+    "avg_vat_rate": 0.0,
+    "filing_status": 0.0,
+    "payment_status": 0.0,
+    "z_invoice_count": 0.0,
+    "z_total_invoice_sales": 0.0,
+    "z_avg_invoice_value": 0.0,
+    "anomaly_label_ghost_invoicing": 0.0,
+    "z_std_invoice_value": 0.0,
+    "z_pct_zero_rate_invoices": 0.0,
+    "z_zero_rate_count": 0.0,
+    "z_unique_counterparties": 0.0,
+    "z_median_interinvoice_days": 0.0,
+    "z_declared_sales": 0.0,
+    "z_declared_vat": 0.0,
+    "z_declared_input_vat": 0.0,
+    "z_invoice_to_declared_sales_ratio": 0.0,
+    "z_credit_claim_ratio": 0.0,
+    "z_invoice_sales_variance_ratio": 0.0,
+    "z_days_late": 0.0,
+    "anomaly_label_missing_trader": 0.0,
+    "anomaly_label_under_declaration": 0.0,
+    "is_tax_resident": 0.0,
+    "median_interinvoice_days": 0.0,
+    "active": 0.0,
+    "sector": 0.0,
+    "turnover_band": 0.0,
+    "region": 0.0,
+    "invoice_count": 0.0,
+    "total_invoice_sales": 0.0,
+    "total_invoice_vat": 0.0,
+    "avg_invoice_value": 0.0,
+    "std_invoice_value": 0.0,
+    "pct_zero_rate_invoices": 0.0,
+    "zero_rate_count": 0.0,
+    "unique_counterparties": 0.0,
+    "declared_sales": 0.0,
+    "missing_return_count": 0.0,
+    "declared_vat": 0.0,
+    "declared_input_vat": 0.0,
+    "invoice_to_declared_sales_ratio": 0.0,
+    "credit_claim_ratio": 0.0
+  },
+  "high_corr_pairs_count": 20,
+  "high_corr_pairs": [
+    {
+      "a": "invoice_count",
+      "b": "z_invoice_count",
+      "corr": 0.9999999999999971
+    },
+    {
+      "a": "invoice_count",
+      "b": "unique_counterparties",
+      "corr": 0.9996739140262618
+    },
+    {
+      "a": "invoice_count",
+      "b": "z_unique_counterparties",
+      "corr": 0.9996739140262552
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "total_invoice_vat",
+      "corr": 0.998943040027875
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "declared_sales",
+      "corr": 0.9898978332707986
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "avg_invoice_value",
+      "corr": 0.9870147232663944
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "declared_vat",
+      "corr": 0.9851690224031024
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "std_invoice_value",
+      "corr": 0.9787724925402698
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "z_total_invoice_sales",
+      "corr": 1.0000000000000036
+    },
+    {
+      "a": "total_invoice_vat",
+      "b": "z_total_invoice_vat",
+      "corr": 0.999999999999999
+    },
+    {
+      "a": "total_invoice_vat",
+      "b": "z_total_invoice_sales",
+      "corr": 0.9989430400278763
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "z_total_invoice_vat",
+      "corr": 0.9989430400278744
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "z_declared_sales",
+      "corr": 0.9898978332707975
+    },
+    {
+      "a": "total_invoice_vat",
+      "b": "declared_sales",
+      "corr": 0.9889747969462748
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "z_avg_invoice_value",
+      "corr": 0.9870147232663989
+    },
+    {
+      "a": "total_invoice_vat",
+      "b": "declared_vat",
+      "corr": 0.9864251626894637
+    },
+    {
+      "a": "total_invoice_vat",
+      "b": "z_avg_invoice_value",
+      "corr": 0.9862332118657768
+    },
+    {
+      "a": "total_invoice_vat",
+      "b": "avg_invoice_value",
+      "corr": 0.9862332118657684
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "z_declared_vat",
+      "corr": 0.9851690224031059
+    },
+    {
+      "a": "total_invoice_sales",
+      "b": "median_invoice_value",
+      "corr": 0.9822570261793254
+    }
+  ],
+  "label_coverage": {
+    "anomaly_label_under_declaration": {
+      "count_true": 100,
+      "pct_true": 0.01
+    },
+    "anomaly_label_ghost_invoicing": {
+      "count_true": 50,
+      "pct_true": 0.005
+    },
+    "anomaly_label_missing_trader": {
+      "count_true": 90,
+      "pct_true": 0.009
+    },
+    "anomaly_label_any": {
+      "count_true": 240,
+      "pct_true": 0.024
+    }
+  },
+  "outliers_count": 656
+}

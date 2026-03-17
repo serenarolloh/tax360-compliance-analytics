@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  tax-risk-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tax-risk-api-dev
+    ports:
+      - "8080:8080"
+    volumes:
+      # Hot reload source
+      - ./backend:/app/backend
+      # Live data + artifacts
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    environment:
+      TAX360_BASE_DIR: data/sample
+      TAX360_ARTIFACT_DIR: artifacts
+      TAX360_ADMIN_TOKEN: dev-admin-token
+      PYTHONPATH: /app
+    restart: unless-stopped

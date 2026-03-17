@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-02-16T12:20:51.699128Z",
+  "seed": 42,
+  "n_taxpayers": 10000,
+  "n_invoices": 200525,
+  "injection": {
+    "under_declaration_frac": 0.01,
+    "ghost_frac": 0.005,
+    "missing_cluster_frac": 0.002
+  }
+}

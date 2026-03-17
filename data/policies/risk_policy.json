@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-02-18T07:06:29.611326Z",
+  "policy_name": "default_capacity_policy",
+  "high_risk_count": 200,
+  "medium_risk_count": 800,
+  "ml_weight": 0.6,
+  "rule_weight": 0.4,
+  "rule_definitions": {
+    "missing_return_1_plus": 0.3,
+    "missing_return_2_plus": 0.5,
+    "filing_missing": 0.4,
+    "payment_unpaid": 0.25,
+    "payment_partial": 0.1,
+    "invoice_vs_declared_ratio_1.5": 0.3,
+    "invoice_vs_declared_ratio_3.0": 0.5
+  },
+  "explain_top_k_features": 3
+}

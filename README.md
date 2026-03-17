@@ -1,6 +1,7 @@
 # Tax360 – Tax Compliance & Risk Analytics Platform
 
 ![Tax360 Logo](docs/logo.png)
+[![CI](https://github.com/serena-rolloh/tax360-compliance-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/serena-rolloh/tax360-compliance-analytics/actions/workflows/ci.yml)
 
 ## Overview
 

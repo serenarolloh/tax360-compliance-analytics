@@ -1,0 +1,110 @@
+.
+├── Dockerfile
+├── README.md
+├── analytics
+│   ├── compliance_rules
+│   │   ├── __pycache__
+│   │   ├── filing_rules.py
+│   │   ├── rule_engine.py
+│   │   └── tax_residency.py
+│   ├── explainability
+│   │   └── shap_placeholder.py
+│   ├── features
+│   │   ├── __pycache__
+│   │   └── feature_engineering.py
+│   ├── models
+│   │   ├── calibrate_operationalize.py
+│   │   └── isolation_forest_train.py
+│   ├── risk_scoring
+│   │   ├── scoring_engine.py
+│   │   └── weights.py
+│   └── tests
+│       ├── __pycache__
+│       ├── test_compliance_edge_cases.py
+│       └── test_compliance_rules.py
+├── artifacts
+│   ├── isolation_forest.joblib
+│   ├── operational_calibration.json
+│   └── scaler.joblib
+├── assert
+├── backend
+│   ├── app
+│   │   ├── __pycache__
+│   │   ├── api
+│   │   ├── core
+│   │   ├── domain
+│   │   ├── main.py
+│   │   ├── repositories
+│   │   ├── schemas
+│   │   └── services
+│   └── tests
+│       ├── __pycache__
+│       ├── test_catalog_endpoints.py
+│       ├── test_rule_scoring.py
+│       └── test_score_endpoint.py
+├── ci
+│   └── setup_ci_artifacts.sh
+├── data
+│   ├── policies
+│   │   └── risk_policy.json
+│   ├── processes
+│   ├── raw
+│   ├── sample
+│   │   ├── compliance_sample.csv
+│   │   ├── feature_correlations.csv
+│   │   ├── feature_label_samples.csv
+│   │   ├── feature_outliers.csv
+│   │   ├── feature_validation.json
+│   │   ├── features.csv
+│   │   ├── features_metadata.json
+│   │   ├── features_profile.html
+│   │   ├── final_risk_evaluation.json
+│   │   ├── final_risk_scores.csv
+│   │   ├── invoices_sample.csv
+│   │   ├── labels_sample.csv
+│   │   ├── metadata.json
+│   │   ├── returns_sample.csv
+│   │   ├── risk_evaluation.json
+│   │   ├── risk_scores.csv
+│   │   └── taxpayers_sample.csv
+│   └── schemas
+│       ├── compliance_schema.json
+│       ├── features_schema.json
+│       ├── risk_schema.json
+│       └── taxpayer_schema.json
+├── docker-compose.yml
+├── docs
+│   ├── api_contract.md
+│   ├── architecture.md
+│   ├── contextdiagram.png
+│   ├── data_flow.md
+│   ├── dataflow.jpg
+│   ├── decisions.md
+│   ├── digitaltransformation.jpg
+│   ├── level1dataflow.png
+│   ├── level2dataflow.png
+│   ├── logo.png
+│   ├── tax360framework.jpg
+│   ├── taxadminforum.jpg
+│   └── thesis
+│       ├── introduction.md
+│       ├── literature_review.md
+│       └── methodology.md
+├── folder_structure.txt
+├── frontend
+
+├── package-lock.json
+├── package.json
+├── pyproject.toml
+├── pytest.ini
+├── requirements.txt
+├── scripts
+│   ├── __pycache__
+│   │   ├── demo_evaluate_compliance.cpython-312.pyc
+│   │   └── generate_compliance_from_synthetic.cpython-312.pyc
+│   ├── demo_evaluate_compliance.py
+│   ├── feature_validation.py
+│   └── generate_compliance_from_synthetic.py
+└── tax360_synthetic_generator.py
+
+856 directories, 2519 files
