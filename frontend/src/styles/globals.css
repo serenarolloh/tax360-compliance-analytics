@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Design Tokens ───────────────────────────────────────── */
+:root {
+  --color-bg-primary:    #0e1630;
+  --color-bg-secondary:  #162046;
+  --color-bg-surface:    #1d2a54;
+  --color-bg-elevated:   #253461;
+  --color-accent:        #5a8a3c;
+  --color-accent-light:  #96c458;
+  --color-accent-dim:    rgba(90, 138, 60, 0.15);
+  --color-border:        rgba(255, 255, 255, 0.08);
+  --color-border-accent: rgba(90, 138, 60, 0.4);
+  --color-text-primary:  #e8eaf0;
+  --color-text-secondary:#9da5bb;
+  --color-text-muted:    #5d6680;
+  --color-risk-critical: #e03b3b;
+  --color-risk-high:     #e07c3b;
+  --color-risk-medium:   #d4a017;
+  --color-risk-low:      #5a8a3c;
+  --color-risk-none:     #6b7280;
+  --sidebar-w: 240px;
+  --topbar-h:  56px;
+}
+
+/* ── Base resets ─────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ── Focus visible ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Utility layer ───────────────────────────────────────────── */
+@layer utilities {
+  .text-display {
+    font-family: 'DM Serif Display', Georgia, serif;
+  }
+  .text-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+  .bg-surface {
+    background-color: var(--color-bg-surface);
+  }
+  .bg-elevated {
+    background-color: var(--color-bg-elevated);
+  }
+  .border-subtle {
+    border-color: var(--color-border);
+  }
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+  .accent-glow {
+    box-shadow: 0 0 20px rgba(90, 138, 60, 0.25);
+  }
+}
+
+/* ── Component layer ─────────────────────────────────────────── */
+@layer components {
+
+  /* Card */
+  .card {
+    @apply rounded-lg border border-subtle bg-surface p-5;
+  }
+  .card-elevated {
+    @apply rounded-lg bg-elevated p-5;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Stagger animation utility */
+  .stagger-children > * {
+    opacity: 0;
+    animation: slideUp 0.35s ease forwards;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.30s; }
+
+  /* Input base */
+  .input-base {
+    @apply w-full rounded bg-navy-800 border border-subtle px-3 py-2 text-sm
+           text-slate-100 placeholder-slate-500
+           focus:outline-none focus:border-moss-500 focus:ring-1 focus:ring-moss-500
+           transition-colors duration-150;
+  }
+
+  /* Button base */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded bg-moss-500 text-white
+           text-sm font-medium hover:bg-moss-400 active:bg-moss-600
+           transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-moss-400
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded
+           border border-subtle bg-navy-700 text-slate-200
+           text-sm font-medium hover:bg-navy-600 hover:border-slate-600
+           active:bg-navy-800 transition-colors duration-150;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded
+           text-slate-400 text-sm hover:text-slate-200 hover:bg-navy-700
+           transition-colors duration-150;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead tr {
+    @apply border-b border-subtle;
+  }
+  .data-table thead th {
+    @apply px-4 py-3 text-left text-2xs font-medium uppercase tracking-widest text-muted;
+  }
+  .data-table tbody tr {
+    @apply border-b border-subtle hover:bg-navy-800/60 transition-colors duration-100;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3 text-secondary;
+  }
+  .data-table tbody td:first-child {
+    @apply text-slate-200;
+  }
+}
+
+/* ── Keyframes ───────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.65; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Skeleton loader ─────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 4px;
+}
