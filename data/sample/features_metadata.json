@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-02-17T20:15:49.800906Z",
-  "base_dir": "data/sample",
+  "generated_at": "2026-04-23T23:13:51.150068Z",
+  "base_dir": "/app/data/sample",
   "numeric_cols": [
     "invoice_count",
     "total_invoice_sales",
@@ -18,9 +18,11 @@
     "credit_claim_ratio",
     "invoice_sales_variance_ratio",
     "days_late",
-    "missing_return_count"
+    "missing_return_count",
+    "etims_itax_gap_pct",
+    "filing_consistency_score"
   ],
-  "feature_count": 42,
-  "rows": 10000,
+  "feature_count": 47,
+  "rows": 1000,
   "scaler_path": "artifacts/scaler.joblib"
 }

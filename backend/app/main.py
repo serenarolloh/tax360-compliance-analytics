@@ -1,8 +1,9 @@
 # backend/app/main.py
 from __future__ import annotations
-import os
+
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -12,106 +13,105 @@ from fastapi import FastAPI, Request, HTTPException, Body
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.api.v1.router import api_router  # your router
+from backend.app.api.v1.router import api_router
+from backend.app.core.config import settings
 
-# ---- Config / paths ----
-ROOT = Path("/app")  # container root
-ARTIFACTS = (ROOT / "artifacts")
-DATA_DIR = (ROOT / "data")
-POLICY_PATH = DATA_DIR / "policies" / "risk_policy.json"
-FEATURES_CSV = DATA_DIR / "sample" / "features.csv"
-FINAL_RISKS_CSV = DATA_DIR / "sample" / "final_risk_scores.csv"
-AUDIT_LOG = ARTIFACTS / "audit.log"
-
-# admin token env
-ADMIN_TOKEN = os.environ.get("TAX360_ADMIN_TOKEN", "")
-
-# ---- Logging ----
 logger = logging.getLogger("tax360")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-app = FastAPI(title="Tax360 Scoring API", version="0.1.0")
+app = FastAPI(title="Tax360 Scoring API", version="1.0.0")
 
-# Dev-friendly CORS (tighten for production)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
+# ── Startup ───────────────────────────────────────────────────────────────────
+
+@app.on_event("startup")
+def on_startup():
+    # Create DB tables if they don't exist (safe to call repeatedly)
+    try:
+        from backend.app.core.database import create_tables, check_connection
+        if check_connection():
+            create_tables()
+            logger.info("Database ready.")
+        else:
+            logger.warning("Database not reachable at startup – DB features disabled.")
+    except Exception as exc:
+        logger.warning("DB startup check failed: %s", exc)
+
+    # Load ML artifacts into app.state for legacy CSV-based endpoints
+    _load_artifacts(app)
+
+
 def _load_artifacts(app: FastAPI) -> dict:
-    """Load model, scaler, policy and feature tables into app.state (idempotent)."""
+    """Load model + scaler + policy + CSV feature tables into app.state (legacy support)."""
     app.state.model = None
     app.state.scaler = None
     app.state.policy = None
     app.state.features_df = None
     app.state.final_df = None
 
+    ARTIFACTS = settings.ARTIFACT_DIR
+    DATA_DIR = settings.DATA_DIR
+    POLICY_PATH = DATA_DIR.parent / "policies" / "risk_policy.json"
+    FEATURES_CSV = DATA_DIR / "features.csv"
+    FINAL_RISKS_CSV = DATA_DIR / "final_risk_scores.csv"
+
     try:
         mpath = ARTIFACTS / "isolation_forest.joblib"
         if mpath.exists():
             app.state.model = joblib.load(mpath)
-            logger.info("Loaded model from %s", mpath)
-        else:
-            logger.info("Model not found at %s", mpath)
     except Exception as e:
-        logger.exception("Failed loading model: %s", e)
+        logger.warning("Model load failed: %s", e)
 
     try:
         spath = ARTIFACTS / "scaler.joblib"
         if spath.exists():
             app.state.scaler = joblib.load(spath)
-            logger.info("Loaded scaler from %s", spath)
-        else:
-            logger.info("Scaler not found at %s", spath)
     except Exception as e:
-        logger.exception("Failed loading scaler: %s", e)
+        logger.warning("Scaler load failed: %s", e)
 
     try:
         if POLICY_PATH.exists():
-            with open(POLICY_PATH, "r") as f:
+            with open(POLICY_PATH) as f:
                 app.state.policy = json.load(f)
-            logger.info("Loaded policy from %s", POLICY_PATH)
-        else:
-            logger.info("Policy not found at %s", POLICY_PATH)
     except Exception as e:
-        logger.exception("Failed loading policy: %s", e)
+        logger.warning("Policy load failed: %s", e)
 
     try:
         if FEATURES_CSV.exists():
             app.state.features_df = pd.read_csv(FEATURES_CSV, dtype={"taxpayer_id": str})
-            logger.info("Loaded features (%d rows) from %s", len(app.state.features_df), FEATURES_CSV)
-        else:
-            logger.info("Features CSV not found at %s", FEATURES_CSV)
     except Exception as e:
-        logger.exception("Failed loading features CSV: %s", e)
+        logger.warning("Features CSV load failed: %s", e)
 
     try:
         if FINAL_RISKS_CSV.exists():
             app.state.final_df = pd.read_csv(FINAL_RISKS_CSV, dtype={"taxpayer_id": str})
-            logger.info("Loaded final risk CSV (%d rows) from %s", len(app.state.final_df), FINAL_RISKS_CSV)
-        else:
-            logger.info("Final risk CSV not found at %s", FINAL_RISKS_CSV)
     except Exception as e:
-        logger.exception("Failed loading final risk CSV: %s", e)
+        logger.warning("Final risk CSV load failed: %s", e)
 
-    # init audit log path + writer
+    # Audit log writer
     try:
         ARTIFACTS.mkdir(parents=True, exist_ok=True)
-        app.state.audit_log_path = AUDIT_LOG
+        audit_path = ARTIFACTS / "audit.log"
+        app.state.audit_log_path = audit_path
+
         def _write_audit(entry: dict):
             try:
-                with open(app.state.audit_log_path, "a", encoding="utf-8") as fh:
+                with open(audit_path, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps(entry, default=str) + "\n")
-            except Exception as e:
-                logger.exception("Failed writing audit entry: %s", e)
+            except Exception:
+                pass
+
         app.state.write_audit = _write_audit
-        logger.info("Audit log path set to %s", app.state.audit_log_path)
     except Exception as e:
-        logger.exception("Failed setting up audit log: %s", e)
+        logger.warning("Audit log setup failed: %s", e)
 
     return {
         "model_loaded": bool(app.state.model),
@@ -121,17 +121,14 @@ def _load_artifacts(app: FastAPI) -> dict:
     }
 
 
-@app.on_event("startup")
-def on_startup():
-    res = _load_artifacts(app)
-    logger.info("Startup loaded artifacts: %s", res)
+# ── Health endpoints ──────────────────────────────────────────────────────────
 
-
-# Health endpoints
 @app.get("/health")
 def health():
+    from backend.app.core.database import check_connection
     return {
         "status": "ok",
+        "db_connected": check_connection(),
         "model_loaded": bool(app.state.model),
         "scaler_loaded": bool(app.state.scaler),
         "policy_loaded": bool(app.state.policy),
@@ -146,33 +143,113 @@ def liveness():
 
 @app.get("/health/ready")
 def readiness():
-    ready = bool(app.state.model and app.state.scaler and app.state.features_df is not None)
-    status = 200 if ready else 503
-    return JSONResponse(status_code=status, content={
-        "ready": ready,
-        "model_loaded": bool(app.state.model),
-        "scaler_loaded": bool(app.state.scaler),
-        "policy_loaded": bool(app.state.policy),
-        "features_rows": int(len(app.state.features_df)) if app.state.features_df is not None else 0,
-    })
+    from backend.app.core.database import check_connection
+    db_ok = check_connection()
+    model_ok = bool(app.state.model)
+    ready = db_ok or model_ok  # ready if either DB or legacy CSV mode works
+    return JSONResponse(
+        status_code=200 if ready else 503,
+        content={
+            "ready": ready,
+            "db_connected": db_ok,
+            "model_loaded": model_ok,
+        },
+    )
 
 
-# Admin reload endpoint
+# ── Admin endpoints ───────────────────────────────────────────────────────────
+
 @app.post("/admin/reload")
 def admin_reload(token: Optional[str] = Body(None, embed=True)):
-    if ADMIN_TOKEN:
-        if not token or token != ADMIN_TOKEN:
+    if settings.ADMIN_TOKEN:
+        if not token or token != settings.ADMIN_TOKEN:
             raise HTTPException(status_code=401, detail="Invalid admin token")
     res = _load_artifacts(app)
     return {"reloaded": True, **res}
 
 
-# global exception handler (keeps behavior the same)
+@app.post("/admin/rescore")
+def admin_rescore(token: Optional[str] = Body(None, embed=True)):
+    if settings.ADMIN_TOKEN:
+        if not token or token != settings.ADMIN_TOKEN:
+            raise HTTPException(status_code=401, detail="Invalid admin token")
+    from backend.app.core.database import SessionLocal
+    from backend.app.services.scoring_service import score_all_from_db, _reload_artifacts
+    _reload_artifacts()
+    db = SessionLocal()
+    try:
+        count = score_all_from_db(db)
+    finally:
+        db.close()
+    return {"rescored": True, "count": count}
+
+
+@app.post("/admin/seed")
+def admin_seed(
+    token:        Optional[str] = Body(None, embed=True),
+    n_taxpayers:  int           = Body(1000),
+    n_invoices:   int           = Body(20000),
+    seed:         int           = Body(42),
+    clear:        bool          = Body(False),
+    from_csv:     bool          = Body(False),
+):
+    """
+    Populate the database with synthetic data.
+    from_csv=true: load from pre-generated CSVs in data/sample/ (faster, no generator import needed).
+    from_csv=false: generate fresh synthetic data then load (requires generator in PYTHONPATH).
+    """
+    if settings.ADMIN_TOKEN:
+        if not token or token != settings.ADMIN_TOKEN:
+            raise HTTPException(status_code=401, detail="Invalid admin token")
+    from backend.app.core.database import SessionLocal
+    db = SessionLocal()
+    try:
+        if from_csv:
+            from backend.app.services.synthetic_data_service import seed_from_existing_csvs
+            summary = seed_from_existing_csvs(db, base_dir=str(settings.DATA_DIR))
+        else:
+            from backend.app.services.synthetic_data_service import seed_from_generator
+            summary = seed_from_generator(
+                db,
+                n_taxpayers=n_taxpayers,
+                n_invoices=n_invoices,
+                seed=seed,
+                base_dir=str(settings.DATA_DIR),
+                clear_existing=clear,
+            )
+    finally:
+        db.close()
+    _load_artifacts(app)
+    return {"seeded": True, "mode": "from_csv" if from_csv else "generated", **summary}
+
+
+@app.post("/admin/backfill-history")
+def admin_backfill_history(
+    token:          Optional[str] = Body(None, embed=True),
+    n_months:       int           = Body(12),
+    seed:           int           = Body(42),
+    clear_existing: bool          = Body(False),
+):
+    """Backfill synthetic monthly score history for all taxpayers that have a current score."""
+    if settings.ADMIN_TOKEN:
+        if not token or token != settings.ADMIN_TOKEN:
+            raise HTTPException(status_code=401, detail="Invalid admin token")
+    from backend.app.core.database import SessionLocal
+    from backend.app.services.synthetic_data_service import seed_score_history
+    db = SessionLocal()
+    try:
+        n = seed_score_history(db, n_months=n_months, seed=seed, clear_existing=clear_existing)
+    finally:
+        db.close()
+    return {"backfilled": True, "history_rows_inserted": n}
+
+
+# ── Global exception handler ──────────────────────────────────────────────────
+
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    logger.exception("Unhandled exception while processing request: %s %s", request.method, request.url)
+    logger.exception("Unhandled exception: %s %s", request.method, request.url)
     return JSONResponse(status_code=500, content={"detail": "internal server error"})
 
 
-# include your router
 app.include_router(api_router)

@@ -1,11 +1,31 @@
 {
-  "generated_at": "2026-02-16T12:20:51.699128Z",
+  "version": "2.0",
+  "generated_at": "2026-04-23T23:13:03.024540Z",
+  "elapsed_s": 0.2,
   "seed": 42,
-  "n_taxpayers": 10000,
-  "n_invoices": 200525,
-  "injection": {
-    "under_declaration_frac": 0.01,
-    "ghost_frac": 0.005,
-    "missing_cluster_frac": 0.002
+  "n_taxpayers": 1000,
+  "n_invoices": 20400,
+  "calibration": {
+    "target_vat_gap_pct": 38.0,
+    "source": "IMF WP/23/177 Kenya VAT compliance gap"
+  },
+  "validation_metrics": {
+    "segment_distribution": {
+      "compliant": 0.35,
+      "late_filer": 0.2,
+      "under_declarer": 0.15,
+      "cash_economy": 0.1,
+      "ghost_invoicer": 0.08,
+      "split_transaction": 0.07,
+      "missing_trader": 0.05
+    },
+    "vat_gap_pct": 57.89,
+    "net_payable_actual": 2155.9,
+    "net_payable_declared": 907.84,
+    "filing_on_time_rate": 0.619,
+    "filing_missing_rate": 0.106,
+    "anomaly_prevalence": 0.45,
+    "n_taxpayers": 1000,
+    "n_invoices": 20400
   }
 }

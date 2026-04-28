@@ -10,6 +10,8 @@ import {
   Settings,
   LogOut,
   ChevronRight,
+  Network,
+  ClipboardList,
 } from 'lucide-react'
 import { useAuth } from '../../lib/auth'
 
@@ -28,11 +30,13 @@ const NAV = [
     items: [
       { to: '/analytics',   label: 'Analytics',    icon: BarChart3       },
       { to: '/reports',     label: 'Reports',      icon: FileText        },
+      { to: '/network',     label: 'Network',      icon: Network         },
     ],
   },
   {
     group: 'System',
     items: [
+      { to: '/audit-trail', label: 'Audit Trail',  icon: ClipboardList   },
       { to: '/settings',    label: 'Settings',     icon: Settings        },
     ],
   },

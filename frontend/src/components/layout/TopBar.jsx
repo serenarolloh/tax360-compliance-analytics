@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import clsx from 'clsx'
 import { Search, Bell, HelpCircle, Menu } from 'lucide-react'
 import { useAuth } from '../../lib/auth'
+import { useI18n } from '../../lib/i18n'
 
 export function TopBar({ onMenuToggle, title, breadcrumbs = [] }) {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const { lang, setLang } = useI18n()
   const [query, setQuery] = useState('')
   const [searching, setSearching] = useState(false)
 
@@ -90,8 +92,26 @@ export function TopBar({ onMenuToggle, title, breadcrumbs = [] }) {
           <HelpCircle className="h-4 w-4" />
         </button>
 
+        {/* Language toggle */}
+        <div className="ml-1 hidden items-center rounded border border-white/8 bg-navy-800/60 md:flex">
+          {['en', 'sw'].map(l => (
+            <button
+              key={l}
+              onClick={() => setLang(l)}
+              className={clsx(
+                'px-2 py-1 font-mono text-2xs transition-colors first:rounded-l last:rounded-r',
+                lang === l
+                  ? 'bg-moss-600/25 text-moss-300'
+                  : 'text-slate-500 hover:text-slate-300'
+              )}
+            >
+              {l.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
         {/* Environment badge */}
-        <span className="ml-2 hidden rounded border border-yellow-700/40 bg-yellow-950/40 px-2 py-0.5 font-mono text-2xs text-yellow-400 md:block">
+        <span className="ml-1 hidden rounded border border-yellow-700/40 bg-yellow-950/40 px-2 py-0.5 font-mono text-2xs text-yellow-400 md:block">
           PROTOTYPE
         </span>
       </div>

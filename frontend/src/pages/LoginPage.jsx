@@ -161,8 +161,32 @@ export default function LoginPage() {
           </form>
         </div>
 
+        {/* Demo credentials */}
+        <div className="mt-4 rounded-lg border border-white/8 bg-navy-900/60 p-4">
+          <p className="mb-2.5 text-2xs font-medium text-muted uppercase tracking-wider">Demo credentials</p>
+          <div className="space-y-1.5">
+            {[
+              { user: 'admin',   pass: 'admin123',   role: 'admin'   },
+              { user: 'analyst', pass: 'analyst123', role: 'analyst' },
+              { user: 'auditor', pass: 'auditor123', role: 'auditor' },
+            ].map(({ user, pass, role }) => (
+              <button
+                key={user}
+                type="button"
+                onClick={() => setForm({ username: user, password: pass })}
+                className="group flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left transition-colors hover:bg-white/5"
+              >
+                <span className="font-mono text-xs text-slate-300 group-hover:text-white">
+                  {user} / {pass}
+                </span>
+                <span className="font-mono text-2xs text-muted">{role}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Footer */}
-        <p className="mt-6 text-center text-xs text-muted">
+        <p className="mt-4 text-center text-xs text-muted">
           Tax360 — Academic prototype · Not for production use
           <br />
           <span className="font-mono">v0.1.0-prototype</span>

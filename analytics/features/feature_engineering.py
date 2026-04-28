@@ -214,6 +214,21 @@ def engineer_features(base_dir: str = "data/sample", save_out: bool = True, save
     df["declared_vat"] = df["taxpayer_id"].apply(lambda t: safe_get_return(t, "declared_vat", 0.0))
     df["declared_input_vat"] = df["taxpayer_id"].apply(lambda t: safe_get_return(t, "declared_input_vat", 0.0))
 
+    # v2 enrichment: eTIMS/iTax gap and filing consistency (present only in v2 CSVs)
+    if "etims_itax_gap_pct" in returns.columns:
+        df["etims_itax_gap_pct"] = df["taxpayer_id"].apply(
+            lambda t: float(returns.loc[t]["etims_itax_gap_pct"]) if t in returns.index else 0.0
+        )
+    else:
+        df["etims_itax_gap_pct"] = 0.0
+
+    if "filing_consistency_score" in returns.columns:
+        df["filing_consistency_score"] = df["taxpayer_id"].apply(
+            lambda t: float(returns.loc[t]["filing_consistency_score"]) if t in returns.index else 0.5
+        )
+    else:
+        df["filing_consistency_score"] = 0.5
+
     # derived ratios
     df["invoice_to_declared_sales_ratio"] = df.apply(
         lambda r: safe_div(r["total_invoice_sales"], r["declared_sales"]) if (r["declared_sales"] > 0 or r["total_invoice_sales"] > 0) else 0.0,
@@ -281,6 +296,8 @@ def engineer_features(base_dir: str = "data/sample", save_out: bool = True, save
         "payment_status_UNPAID",
         "days_late",
         "missing_return_count",
+        "etims_itax_gap_pct",
+        "filing_consistency_score",
     ]
     if labels is not None:
         cols_keep += ["anomaly_label_under_declaration", "anomaly_label_ghost_invoicing", "anomaly_label_missing_trader", "anomaly_label_any"]
@@ -314,6 +331,8 @@ def engineer_features(base_dir: str = "data/sample", save_out: bool = True, save
         "invoice_sales_variance_ratio",
         "days_late",
         "missing_return_count",
+        "etims_itax_gap_pct",
+        "filing_consistency_score",
     ]
     numeric_cols = [c for c in numeric_cols if c in features_df.columns]
     metadata = {

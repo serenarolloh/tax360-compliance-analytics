@@ -1,0 +1,112 @@
+{
+  "hash": "b179a287",
+  "configHash": "0a4b7846",
+  "lockfileHash": "f760b141",
+  "browserHash": "085b122f",
+  "optimized": {
+    "react": {
+      "src": "../../frontend/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "7ba41bd2",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../frontend/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "1da29ef9",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../frontend/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "5ff48f20",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../frontend/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "2667bb11",
+      "needsInterop": true
+    },
+    "@tanstack/react-query": {
+      "src": "../../frontend/node_modules/@tanstack/react-query/build/modern/index.js",
+      "file": "@tanstack_react-query.js",
+      "fileHash": "2d3c2e5f",
+      "needsInterop": false
+    },
+    "@tanstack/react-query-devtools": {
+      "src": "../../frontend/node_modules/@tanstack/react-query-devtools/build/modern/index.js",
+      "file": "@tanstack_react-query-devtools.js",
+      "fileHash": "070bc6f2",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../frontend/node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "06871c0b",
+      "needsInterop": false
+    },
+    "clsx": {
+      "src": "../../frontend/node_modules/clsx/dist/clsx.mjs",
+      "file": "clsx.js",
+      "fileHash": "71fdb861",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../frontend/node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "8c9d112b",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../frontend/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "126bca7f",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../frontend/node_modules/react-router-dom/dist/index.js",
+      "file": "react-router-dom.js",
+      "fileHash": "0f61215a",
+      "needsInterop": false
+    },
+    "recharts": {
+      "src": "../../frontend/node_modules/recharts/es6/index.js",
+      "file": "recharts.js",
+      "fileHash": "24a75a7e",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "NXRPVNXJ-TLGBYRPR": {
+      "file": "NXRPVNXJ-TLGBYRPR.js"
+    },
+    "RXFVSJH2-TPNXYKR3": {
+      "file": "RXFVSJH2-TPNXYKR3.js"
+    },
+    "chunk-MP3NW736": {
+      "file": "chunk-MP3NW736.js"
+    },
+    "chunk-PS7ZJOG4": {
+      "file": "chunk-PS7ZJOG4.js"
+    },
+    "chunk-EHH3HVAS": {
+      "file": "chunk-EHH3HVAS.js"
+    },
+    "chunk-NHW6KYEX": {
+      "file": "chunk-NHW6KYEX.js"
+    },
+    "chunk-IC3ZZ5ZC": {
+      "file": "chunk-IC3ZZ5ZC.js"
+    },
+    "chunk-BACVMT4W": {
+      "file": "chunk-BACVMT4W.js"
+    },
+    "chunk-MMQ2TTNK": {
+      "file": "chunk-MMQ2TTNK.js"
+    },
+    "chunk-WOOG5QLI": {
+      "file": "chunk-WOOG5QLI.js"
+    }
+  }
+}

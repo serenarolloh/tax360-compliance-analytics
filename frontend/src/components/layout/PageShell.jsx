@@ -12,7 +12,7 @@ import { TopBar }  from './TopBar'
  * @param {React.ReactNode} actions        - right-side action buttons
  * @param {boolean}         noPadding      - skip default content padding
  */
-export function PageShell({ children, title, breadcrumbs, actions, noPadding = false }) {
+export function PageShell({ children, title, subtitle, breadcrumbs, actions, noPadding = false }) {
   const [sidebarOpen,     setSidebarOpen]     = useState(true)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
 
@@ -53,6 +53,9 @@ export function PageShell({ children, title, breadcrumbs, actions, noPadding = f
             <div>
               {title && (
                 <h1 className="font-display text-xl font-normal text-slate-100">{title}</h1>
+              )}
+              {subtitle && (
+                <p className="mt-0.5 text-xs text-muted">{subtitle}</p>
               )}
             </div>
             {actions && (
