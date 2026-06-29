@@ -21,6 +21,7 @@ class TaxpayerOut(BaseModel):
     sector: Optional[str] = None
     region: Optional[str] = None
     risk_score: float = 0.0
+    risk_band: Optional[str] = None
     violations: int = 0
     last_filed: Optional[str] = None
     status: str = "Active"
@@ -56,6 +57,7 @@ def _enrich(t, db: Session) -> dict:
         "sector": t.sector,
         "region": t.region,
         "risk_score": round(risk.final_score, 4) if risk else 0.0,
+        "risk_band":  risk.risk_band.lower() if risk and risk.risk_band else "none",
         "violations": violations,
         "last_filed": t.registration_date.isoformat() if t.registration_date else None,
         "status": "Active" if t.active else "Inactive",

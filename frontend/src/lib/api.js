@@ -86,7 +86,8 @@ export const auditApi = {
 }
 
 export const featuresApi = {
-  get: (taxpayerId) => apiClient.get(`/features/${taxpayerId}`).then(r => r.data),
+  get:  (taxpayerId)          => apiClient.get(`/features/${taxpayerId}`).then(r => r.data),
+  shap: (taxpayerId, topK=8) => apiClient.get(`/features/${taxpayerId}/shap`, { params: { top_k: topK } }).then(r => r.data),
 }
 
 export const adminApi = {

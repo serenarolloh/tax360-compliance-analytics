@@ -48,10 +48,10 @@ const LEVELS = {
  */
 export function scoreToLevel(score) {
   const s = score > 1 ? score / 100 : score
-  if (s >= 0.80) return 'critical'
-  if (s >= 0.60) return 'high'
-  if (s >= 0.40) return 'medium'
-  if (s >= 0.20) return 'low'
+  if (s >= 0.52) return 'critical'
+  if (s >= 0.41) return 'high'
+  if (s >= 0.34) return 'medium'
+  if (s >= 0.27) return 'low'
   return 'none'
 }
 

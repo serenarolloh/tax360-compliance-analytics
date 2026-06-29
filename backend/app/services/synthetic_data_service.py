@@ -42,18 +42,20 @@ def seed_score_history(db: Session, n_months: int = 12, seed: int = 42,
     calibration = json.loads(calib_path.read_text()) if calib_path.exists() else {}
     thresholds = calibration.get("thresholds", {})
 
-    def _band(ml_s: float) -> str:
+    def _band(fs: float) -> str:
+        # Band on FINAL SCORE (0.6×ml + 0.4×rule), not just ml_score.
+        # Thresholds must match operational_calibration.json and scoring_service._band_for_score.
         if thresholds:
-            if ml_s >= thresholds.get("high", 0.711):  return "CRITICAL"
-            if ml_s >= thresholds.get("medium", 0.613): return "HIGH"
-            if ml_s >= thresholds.get("low", 0.500):   return "MEDIUM"
-            if ml_s >= thresholds.get("none", 0.445):  return "LOW"
+            if fs >= thresholds.get("high",   0.52):   return "CRITICAL"
+            if fs >= thresholds.get("medium", 0.4055): return "HIGH"
+            if fs >= thresholds.get("low",    0.3409): return "MEDIUM"
+            if fs >= thresholds.get("none",   0.2702): return "LOW"
             return "NONE"
-        # fallback
-        if ml_s >= 0.80: return "CRITICAL"
-        if ml_s >= 0.60: return "HIGH"
-        if ml_s >= 0.40: return "MEDIUM"
-        if ml_s >= 0.20: return "LOW"
+        # fallback (no calibration file)
+        if fs >= 0.52: return "CRITICAL"
+        if fs >= 0.41: return "HIGH"
+        if fs >= 0.34: return "MEDIUM"
+        if fs >= 0.27: return "LOW"
         return "NONE"
 
     if clear_existing:
@@ -94,7 +96,7 @@ def seed_score_history(db: Session, n_months: int = 12, seed: int = 42,
                 "ml_score":      round(ml_s,   4),
                 "rule_score":    round(rule_s,  4),
                 "final_score":   fs,
-                "risk_band":     _band(ml_s),
+                "risk_band":     _band(fs),
                 "model_version": "1.0",
                 "created_at":    ts.replace(tzinfo=None),
             })
@@ -219,16 +221,25 @@ def seed_from_generator(
     }
 
 
-def seed_from_existing_csvs(db: Session, base_dir: str = "data/sample") -> dict:
+def seed_from_existing_csvs(db: Session, base_dir: str = "data/sample",
+                             clear_existing: bool = False) -> dict:
     """
     Skip generation – read existing CSVs from base_dir, insert to DB and run pipelines.
     Useful when CSVs already exist.
     """
     import os
+    from sqlalchemy import text
 
     taxpayers_path = os.path.join(base_dir, "taxpayers_sample.csv")
     if not os.path.exists(taxpayers_path):
         raise FileNotFoundError(f"taxpayers_sample.csv not found in {base_dir}")
+
+    if clear_existing:
+        db.execute(text(
+            "TRUNCATE compliance_flags, risk_scores, features, taxpayers RESTART IDENTITY CASCADE"
+        ))
+        db.commit()
+        logger.info("seed_from_existing_csvs: cleared all tables")
 
     taxpayers_df = pd.read_csv(taxpayers_path, dtype={"taxpayer_id": str})
     rows = [_taxpayer_row_to_db(row) for _, row in taxpayers_df.iterrows()]

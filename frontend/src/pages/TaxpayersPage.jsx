@@ -27,9 +27,9 @@ const COLUMNS = [
   },
   {
     key: 'risk_score', label: 'Risk score', width: 170, sortable: true,
-    render: (v) => (
+    render: (v, row) => (
       <div className="space-y-1 pr-2">
-        <RiskPill level={scoreToLevel(v)} score={v} size="sm" />
+        <RiskPill level={row.risk_band ?? scoreToLevel(v)} score={v} size="sm" />
         <RiskBar score={v} />
       </div>
     ),
@@ -76,7 +76,7 @@ export default function TaxpayersPage() {
 
   const filtered = useMemo(() => {
     if (risk === 'All risk levels') return taxpayers
-    return taxpayers.filter(t => scoreToLevel(t.risk_score) === risk.toLowerCase())
+    return taxpayers.filter(t => (t.risk_band ?? scoreToLevel(t.risk_score)) === risk.toLowerCase())
   }, [taxpayers, risk])
 
   const counts = distrib?.counts ?? {}

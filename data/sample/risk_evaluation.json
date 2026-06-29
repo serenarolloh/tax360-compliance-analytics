@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-02-18T06:25:13.765604Z",
-  "n": 10000,
-  "auc": 0.783420850409836,
-  "precision_at_1pct": 0.08,
-  "precision_at_5pct": 0.03,
-  "precision_at_10pct": 0.113,
-  "recall_at_1pct": 0.03333333333333333,
-  "recall_at_5pct": 0.0625,
-  "recall_at_10pct": 0.4708333333333333,
-  "precision_overall_at_high_cutoff": 0.0375,
-  "recall_overall_at_high_cutoff": 0.0375
+  "generated_at": "2026-06-11T09:37:32.421973Z",
+  "n": 1000,
+  "auc": 0.5324765401876785,
+  "precision_at_1pct": 0.3,
+  "precision_at_5pct": 0.28,
+  "precision_at_10pct": 0.57,
+  "recall_at_1pct": 0.0069767441860465115,
+  "recall_at_5pct": 0.03255813953488372,
+  "recall_at_10pct": 0.1325581395348837,
+  "precision_overall_at_high_cutoff": 0.45348837209302323,
+  "recall_overall_at_high_cutoff": 0.45348837209302323
 }

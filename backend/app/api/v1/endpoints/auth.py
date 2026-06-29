@@ -31,9 +31,9 @@ _USERS: dict = {
     },
     "analyst": {
         "password_hash": "$2b$12$1.JkaH.Elvto7fdznnsPZudXpTI19b8gDeIsTPJsLWsU7HKBLjJgy",
-        "name":  "Risk Analyst",
-        "role":  "analyst",
-        "email": "analyst@tax360.ke",
+        "name":  "Compliance Officer",
+        "role":  "compliance_officer",
+        "email": "compliance@tax360.ke",
     },
     "auditor": {
         "password_hash": "$2b$12$UXr0cYjpMaYR3gJM1IPBTemHirasNa4jPi4pwU6IX8r2foowQ5tvW",

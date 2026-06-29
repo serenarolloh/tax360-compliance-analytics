@@ -43,10 +43,11 @@ const NAV = [
 ]
 
 const ROLE_BADGE = {
-  admin:    { label: 'Admin',    cls: 'bg-moss-900/60 text-moss-300 border-moss-700/40' },
-  analyst:  { label: 'Analyst',  cls: 'bg-blue-950/50 text-blue-300 border-blue-700/40' },
-  auditor:  { label: 'Auditor',  cls: 'bg-yellow-950/40 text-yellow-300 border-yellow-700/30' },
-  readonly: { label: 'Read-only',cls: 'bg-navy-700/50 text-slate-400 border-white/10' },
+  admin:               { label: 'Admin',               cls: 'bg-moss-900/60 text-moss-300 border-moss-700/40' },
+  compliance_officer:  { label: 'Compliance Officer',  cls: 'bg-blue-950/50 text-blue-300 border-blue-700/40' },
+  analyst:             { label: 'Compliance Officer',  cls: 'bg-blue-950/50 text-blue-300 border-blue-700/40' },
+  auditor:             { label: 'Auditor',             cls: 'bg-yellow-950/40 text-yellow-300 border-yellow-700/30' },
+  readonly:            { label: 'Read-only',           cls: 'bg-navy-700/50 text-slate-400 border-white/10' },
 }
 
 export function Sidebar({ collapsed = false }) {

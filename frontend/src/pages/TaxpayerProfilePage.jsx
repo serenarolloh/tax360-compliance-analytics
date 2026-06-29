@@ -13,7 +13,7 @@ import { Badge, Button, Divider, Skeleton } from '../components/ui/primitives'
 import { DataTable }              from '../components/ui/DataTable'
 import {
   useTaxpayer, useRiskScore, useRiskHistory,
-  useComplianceResults, useFeatures,
+  useComplianceResults, useFeatures, useShapContributions,
 } from '../hooks/useQueries'
 import { useI18n } from '../lib/i18n'
 
@@ -41,14 +41,14 @@ const COMPLIANCE_COLS = [
 
 // ── SHAP waterfall ────────────────────────────────────────────
 const FEAT_CFG = [
-  { key:'etims_itax_gap_pct',           label:'eTIMS-iTax Gap',        dir:1,  range:[0,1],    unit:'%'  },
-  { key:'missing_return_count',          label:'Missing Returns',        dir:1,  range:[0,6],    unit:''   },
-  { key:'credit_claim_ratio',            label:'Credit Claim Ratio',     dir:1,  range:[0,5],    unit:'x'  },
-  { key:'filing_consistency_score',      label:'Filing Consistency',     dir:-1, range:[0,1],    unit:'%'  },
-  { key:'declared_vs_invoice_variance',  label:'Declaration Variance',   dir:1,  range:[0,2],    unit:'x'  },
-  { key:'days_late_avg',                 label:'Avg Filing Delay',       dir:1,  range:[0,90],   unit:'d'  },
-  { key:'tax_paid_ratio',                label:'Tax Payment Ratio',      dir:-1, range:[0,2],    unit:'x'  },
-  { key:'invoice_std_value',             label:'Invoice Value Variance', dir:1,  range:[0,5e5],  unit:'KSh'},
+  { key:'etims_itax_gap_pct',              label:'eTIMS-iTax Gap',           dir:1,  range:[0,1],    unit:'%'  },
+  { key:'missing_return_count',            label:'Missing Returns',           dir:1,  range:[0,6],    unit:''   },
+  { key:'credit_claim_ratio',              label:'Credit Claim Ratio',        dir:1,  range:[0,5],    unit:'x'  },
+  { key:'filing_consistency_score',        label:'Filing Consistency',        dir:-1, range:[0,1],    unit:'%'  },
+  { key:'invoice_sales_variance_ratio',    label:'Invoice Sales Variance',    dir:1,  range:[0,2],    unit:'x'  },
+  { key:'days_late',                       label:'Filing Delay (days)',        dir:1,  range:[0,90],   unit:'d'  },
+  { key:'invoice_to_declared_sales_ratio', label:'Invoice-Declaration Ratio', dir:1,  range:[0,5],    unit:'x'  },
+  { key:'std_invoice_value',               label:'Invoice Value Std Dev',     dir:1,  range:[0,5e5],  unit:'KSh'},
 ]
 const WEIGHTS = [0.25,0.22,0.18,0.15,0.10,0.07,0.02,0.01]
 
@@ -155,19 +155,19 @@ function AuditEvidenceTab({ fvec, compItems, taxpayerId, name }) {
   const { t } = useI18n()
   if (!fvec) return <p className="py-10 text-center text-sm text-muted">Loading feature data…</p>
 
-  const etimsSales = parseFloat(fvec.invoice_total_sales ?? 0)
+  const etimsSales = parseFloat(fvec.total_invoice_sales ?? 0)
   const gap        = parseFloat(fvec.etims_itax_gap_pct ?? 0)
   const itaxSales  = etimsSales * (1 - gap)
   const variance   = etimsSales - itaxSales
-  const etimsVat   = parseFloat(fvec.invoice_total_vat ?? etimsSales * 0.16)
+  const etimsVat   = parseFloat(fvec.total_invoice_vat ?? etimsSales * 0.16)
   const itaxVat    = itaxSales * 0.16
   const invoiceCount = parseFloat(fvec.invoice_count ?? 0)
-  const avgValue     = parseFloat(fvec.invoice_avg_value ?? (invoiceCount > 0 ? etimsSales/invoiceCount : 0))
-  const daysLate     = parseFloat(fvec.days_late_avg ?? 0)
+  const avgValue     = parseFloat(fvec.avg_invoice_value ?? (invoiceCount > 0 ? etimsSales/invoiceCount : 0))
+  const daysLate     = parseFloat(fvec.days_late ?? 0)
   const missingRet   = parseFloat(fvec.missing_return_count ?? 0)
   const filingScore  = parseFloat(fvec.filing_consistency_score ?? 1)
   const creditRatio  = parseFloat(fvec.credit_claim_ratio ?? 0)
-  const taxPaid      = parseFloat(fvec.tax_paid_ratio ?? 1)
+  const taxPaid      = parseFloat(fvec.invoice_to_declared_sales_ratio ?? 1)
 
   function fmtKsh(v) {
     if (v >= 1e9) return `KSh ${(v/1e9).toFixed(2)}B`
@@ -235,10 +235,10 @@ function AuditEvidenceTab({ fvec, compItems, taxpayerId, name }) {
       risk: daysLate>45?'critical':daysLate>21?'high':daysLate>7?'medium':'low',
     },
     {
-      label:'Tax Payment Ratio',
+      label:'Invoice/Declaration Ratio',
       value:`${taxPaid.toFixed(2)}x`,
-      benchmark:'≥ 1.0x',
-      risk: taxPaid<0.5?'critical':taxPaid<0.75?'high':taxPaid<1.0?'medium':'low',
+      benchmark:'≤ 1.2x',
+      risk: taxPaid>3?'critical':taxPaid>1.5?'high':taxPaid>1.2?'medium':'low',
     },
     {
       label:'Credit Claim Ratio',
@@ -339,8 +339,21 @@ function AuditEvidenceTab({ fvec, compItems, taxpayerId, name }) {
 }
 
 // ── Explainability tab ────────────────────────────────────────
-function ExplainabilityTab({ fvec, mlScore, ruleScore, finalScore, compItems }) {
-  const shapData = fvec ? computeSHAP(fvec, mlScore) : []
+function ExplainabilityTab({ fvec, mlScore, ruleScore, finalScore, compItems, shapBackend }) {
+  // Prefer backend SHAP contributions; fall back to client-side approximation
+  const shapData = shapBackend?.waterfall
+    ? shapBackend.waterfall.map(s => ({
+        key:          s.feature,
+        label:        s.label,
+        value:        s.z_value,
+        contribution: s.contribution,
+        unit:         '',
+        dir:          s.contribution >= 0 ? 1 : -1,
+        range:        [0, 1],
+        from:         s.from,
+        to:           s.to,
+      }))
+    : (fvec ? computeSHAP(fvec, mlScore) : [])
   const [shapOpen, setShapOpen] = useState(true)
 
   const topDriver = shapData[0]
@@ -473,6 +486,7 @@ export default function TaxpayerProfilePage() {
   const { data:historyRaw,isLoading:histLoading                  } = useRiskHistory(id)
   const { data:compRaw,   isLoading:compLoading                  } = useComplianceResults({ taxpayer_id:id, limit:200 })
   const { data:featData,  isLoading:featLoading                  } = useFeatures(id)
+  const { data:shapData                                           } = useShapContributions(id)
 
   const history   = historyRaw ?? []
   const compItems = compRaw?.items ?? []
@@ -714,6 +728,7 @@ export default function TaxpayerProfilePage() {
             ruleScore={ruleScore}
             finalScore={riskScore}
             compItems={compItems}
+            shapBackend={shapData}
           />
         )}
 

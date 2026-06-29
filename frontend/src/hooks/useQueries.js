@@ -198,6 +198,15 @@ export function useFeatures(taxpayerId) {
   })
 }
 
+export function useShapContributions(taxpayerId, topK = 8) {
+  return useQuery({
+    queryKey: ['shap', taxpayerId, topK],
+    queryFn:  () => featuresApi.shap(taxpayerId, topK),
+    enabled:  Boolean(taxpayerId),
+    staleTime: 1000 * 60 * 10,
+  })
+}
+
 // ── System ────────────────────────────────────────────────────
 export function useSystemHealth() {
   return useQuery({
